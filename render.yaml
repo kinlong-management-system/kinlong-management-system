@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: kinlong-smart360-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./backend/Smart360.Api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: ConnectionStrings__Supabase
+        sync: false
+      - key: Jwt__Key
+        sync: false
+      - key: Cors__AllowedOrigin
+        sync: false
