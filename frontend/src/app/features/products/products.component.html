@@ -1,10 +1,11 @@
-<app-page-header title="Product Knowledge" subtitle="Product categories your team talks about with clients." />
+<app-page-header
+  title="Product Knowledge"
+  subtitle="Product categories your team talks about with clients."
+/>
 
-@if (errorMessage()) { <div class="error-banner">{{ errorMessage() }}</div> }
-
-<div class="notice">
-  These entries are demo placeholders. Confirm all technical details against the approved catalogue before sharing with a client.
-</div>
+@if (errorMessage()) {
+  <div class="error-banner">{{ errorMessage() }}</div>
+}
 
 <div class="grid">
   @for (product of products(); track product.id) {
@@ -13,8 +14,11 @@
       <h3>{{ product.name }}</h3>
       <p class="category">{{ product.category }}</p>
       <p>{{ product.description }}</p>
-      <span class="pill" [class]="product.isVerified ? 'pill green' : 'pill orange'">
-        {{ product.isVerified ? 'Verified' : 'Not verified' }}
+      <span
+        class="pill"
+        [class]="product.isVerified ? 'pill green' : 'pill orange'"
+      >
+        {{ product.isVerified ? "Verified" : "Not verified" }}
       </span>
     </article>
   }
