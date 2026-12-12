@@ -1,0 +1,16 @@
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h3>Follow-up progress</h3>
+      <p>Where your tasks stand right now</p>
+    </div>
+  </div>
+  <div class="list">
+    @for (row of rows; track row.name) {
+      <div class="row">
+        <div class="line"><b>{{ row.name }}</b><span>{{ row.count }} · {{ row.percent }}%</span></div>
+        <div class="track"><div class="fill" [style.width.%]="row.percent" [style.background]="row.colour"></div></div>
+      </div>
+    }
+  </div>
+</div>

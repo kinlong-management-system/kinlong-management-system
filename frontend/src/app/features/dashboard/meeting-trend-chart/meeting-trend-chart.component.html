@@ -1,0 +1,18 @@
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h3>Meeting activity</h3>
+      <p>Meetings and visits over the last six months</p>
+    </div>
+  </div>
+  <div class="card-body chart">
+    <svg [attr.viewBox]="'0 0 ' + width + ' ' + height" class="chart-svg" role="img" aria-label="Meetings per month">
+      <line x1="0" [attr.x2]="width" [attr.y1]="baseline" [attr.y2]="baseline" stroke="#e5ebf3" />
+      @for (bar of bars; track bar.label + bar.x) {
+        <rect [attr.x]="bar.x" [attr.y]="bar.y" [attr.width]="barWidth" [attr.height]="bar.height" rx="6" fill="#157ced" />
+        <text [attr.x]="bar.x + barWidth / 2" [attr.y]="bar.y - 7" text-anchor="middle" class="value">{{ bar.value }}</text>
+        <text [attr.x]="bar.x + barWidth / 2" [attr.y]="baseline + 20" text-anchor="middle" class="label">{{ bar.label }}</text>
+      }
+    </svg>
+  </div>
+</div>

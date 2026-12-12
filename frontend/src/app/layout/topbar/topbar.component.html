@@ -1,0 +1,11 @@
+<header class="topbar">
+  <div class="breadcrumb">SMART360 / <b>{{ pageTitle }}</b></div>
+
+  <div class="right">
+    <span class="date">{{ today | date: 'EEEE, d MMMM y' }}</span>
+    <div class="user-chip">
+      <span>{{ user()?.fullName }}</span>
+      <small>{{ user()?.zone }} zone · {{ user()?.department }}</small>
+    </div>
+  </div>
+</header>

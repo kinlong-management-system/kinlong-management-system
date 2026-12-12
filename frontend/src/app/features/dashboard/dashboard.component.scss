@@ -1,0 +1,9 @@
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; margin-bottom: 20px; }
+.two-columns { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr); gap: 19px; margin-bottom: 20px; }
+.two-columns.lower { grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr); }
+
+@media (max-width: 1160px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two-columns, .two-columns.lower { grid-template-columns: 1fr; }
+}
+@media (max-width: 550px) { .kpi-grid { grid-template-columns: 1fr; } }

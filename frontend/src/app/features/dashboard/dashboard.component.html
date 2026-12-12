@@ -1,0 +1,28 @@
+<app-page-header eyebrow="Workspace" title="Overview" subtitle="A quick look at your clients, meetings and follow-ups." />
+
+<app-welcome-banner />
+
+@if (errorMessage()) {
+  <div class="error-banner">{{ errorMessage() }}</div>
+}
+
+@if (data(); as d) {
+  <section class="kpi-grid">
+    <app-kpi-card label="Client accounts" [value]="d.kpis.totalClients" note="In your view" icon="building" tone="blue" />
+    <app-kpi-card label="Meetings this month" [value]="d.kpis.meetingsThisMonth" note="Visits and calls" icon="calendar" tone="green" />
+    <app-kpi-card label="Open follow-ups" [value]="d.kpis.openTasks" [note]="d.kpis.overdueTasks + ' overdue'" icon="tasks" tone="orange" />
+    <app-kpi-card label="Completion rate" [value]="d.kpis.completionRate + '%'" note="Tasks completed" icon="trend" tone="purple" />
+  </section>
+
+  <section class="two-columns">
+    <app-meeting-trend-chart [trend]="d.meetingTrend" />
+    <app-task-status-card [statuses]="d.taskStatus" />
+  </section>
+
+  <section class="two-columns lower">
+    <app-recent-meetings-card [meetings]="d.recentMeetings" />
+    <app-urgent-tasks-card [tasks]="d.urgentTasks" />
+  </section>
+} @else if (!errorMessage()) {
+  <div class="card"><div class="empty"><p>Loading your dashboard…</p></div></div>
+}

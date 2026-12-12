@@ -1,0 +1,27 @@
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h3>Needs attention</h3>
+      <p>Unfinished tasks, soonest due first</p>
+    </div>
+    <a class="btn secondary small" routerLink="/tasks">Open board</a>
+  </div>
+  <div class="items">
+    @for (task of tasks; track task.id) {
+      <div class="item">
+        <div class="info">
+          <strong>{{ task.title }}</strong>
+          <p>{{ task.clientName }} · {{ task.assigneeName }}</p>
+        </div>
+        <div class="meta">
+          <app-status-pill [label]="task.priority" />
+          <small [class.late]="task.isOverdue">
+            {{ task.isOverdue ? 'Overdue · ' : 'Due ' }}{{ task.dueAt | date: 'd MMM' }}
+          </small>
+        </div>
+      </div>
+    } @empty {
+      <div class="empty"><p>Nothing pending. Nice work!</p></div>
+    }
+  </div>
+</div>
