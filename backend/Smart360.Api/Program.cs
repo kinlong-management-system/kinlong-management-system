@@ -48,9 +48,23 @@ builder.Services
 builder.Services.AddAuthorization();
 
 // --- Allow the Angular app to call this API ---
+var allowedOrigins = builder.Configuration
+    .GetSection("Cors:AllowedOrigins")
+    .Get<string[]>() ?? Array.Empty<string>();
+var configuredOrigin = builder.Configuration["Cors:AllowedOrigin"];
+if (!string.IsNullOrWhiteSpace(configuredOrigin))
+{
+    allowedOrigins = allowedOrigins.Append(configuredOrigin).ToArray();
+}
+
+if (allowedOrigins.Length == 0)
+{
+    throw new InvalidOperationException("Configure at least one CORS allowed origin.");
+}
+
 builder.Services.AddCors(options =>
     options.AddDefaultPolicy(policy => policy
-        .WithOrigins(builder.Configuration["Cors:AllowedOrigin"]!)
+        .WithOrigins(allowedOrigins)
         .AllowAnyHeader()
         .AllowAnyMethod()));
 
