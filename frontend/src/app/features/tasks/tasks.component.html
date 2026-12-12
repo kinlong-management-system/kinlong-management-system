@@ -1,0 +1,29 @@
+<app-page-header title="Tasks & Follow-ups" subtitle="Move each task along as the work progresses." />
+
+@if (errorMessage()) { <div class="error-banner">{{ errorMessage() }}</div> }
+
+<div class="board">
+  @for (column of tasksByColumn(); track column.name) {
+    <section class="column">
+      <div class="column-head">{{ column.name }} <span>{{ column.items.length }}</span></div>
+
+      @for (task of column.items; track task.id) {
+        <article class="task">
+          <app-status-pill [label]="task.priority" />
+          <h4>{{ task.title }}</h4>
+          <p>{{ task.clientName }}</p>
+          <div class="task-footer">
+            <span class="avatar-small" [title]="task.assigneeName">{{ initials(task.assigneeName) }}</span>
+            <span [class.late]="task.isOverdue">{{ task.dueAt | date: 'd MMM' }}</span>
+            <span class="move">
+              <button type="button" class="btn secondary small" [disabled]="!canMove(task, -1)" (click)="moveTask(task, -1)" title="Move back"><app-icon name="left" [size]="13" /></button>
+              <button type="button" class="btn secondary small" [disabled]="!canMove(task, 1)" (click)="moveTask(task, 1)" title="Move forward"><app-icon name="right" [size]="13" /></button>
+            </span>
+          </div>
+        </article>
+      } @empty {
+        <p class="none">No tasks</p>
+      }
+    </section>
+  }
+</div>

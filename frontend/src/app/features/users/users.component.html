@@ -1,0 +1,28 @@
+<app-page-header eyebrow="Administration" title="Users" subtitle="People who can sign in to SMART360." />
+
+@if (errorMessage()) { <div class="error-banner">{{ errorMessage() }}</div> }
+
+<div class="card table-scroll">
+  <table class="data-table">
+    <thead><tr><th>Name</th><th>Role</th><th>Department</th><th>Zone</th><th>Status</th></tr></thead>
+    <tbody>
+      @for (user of users(); track user.id) {
+        <tr>
+          <td>
+            <div style="display: flex; align-items: center; gap: 12px">
+              <span class="avatar-circle">{{ initials(user.fullName) }}</span>
+              <div>
+                <div class="cell-main">{{ user.fullName }}</div>
+                <div class="cell-sub">{{ user.email }}</div>
+              </div>
+            </div>
+          </td>
+          <td>{{ user.role }}</td>
+          <td>{{ user.department }}</td>
+          <td>{{ user.zone }}</td>
+          <td><span class="pill" [class]="user.isActive ? 'pill green' : 'pill gray'"><i class="dot"></i>{{ user.isActive ? 'Active' : 'Disabled' }}</span></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

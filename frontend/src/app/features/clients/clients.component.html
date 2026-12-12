@@ -1,0 +1,28 @@
+<app-page-header title="Client Accounts" subtitle="Developers, contractors and projects you are working with." />
+
+<div class="toolbar">
+  <label class="search-box">
+    <app-icon name="search" [size]="15" />
+    <input type="search" placeholder="Search by name, city or sector" [(ngModel)]="search" (ngModelChange)="loadClients()">
+  </label>
+  <span class="stat-note">{{ clients().length }} accounts</span>
+</div>
+
+@if (errorMessage()) { <div class="error-banner">{{ errorMessage() }}</div> }
+
+<div class="client-grid">
+  @for (client of clients(); track client.id) {
+    <article class="card client-card">
+      <div class="client-avatar"><app-icon name="building" [size]="21" /></div>
+      <h3>{{ client.name }}</h3>
+      <p>{{ client.sector }} · {{ client.city }}</p>
+      <p class="contact">{{ client.contactName }}</p>
+      <div class="client-meta">
+        <span>Owner: {{ client.ownerName }}</span>
+        <app-status-pill [label]="client.status" />
+      </div>
+    </article>
+  } @empty {
+    <div class="card" style="grid-column: 1 / -1"><div class="empty"><h3>No clients found</h3><p>Try a different search.</p></div></div>
+  }
+</div>

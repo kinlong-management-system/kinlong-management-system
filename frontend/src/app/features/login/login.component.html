@@ -1,0 +1,47 @@
+<div class="login-screen">
+  <section class="visual">
+    <div class="copy">
+      <div class="wordmark">KIN LONG <span>SMART360</span></div>
+      <h1>Every client meeting, followed through.</h1>
+      <p>Plan visits, capture what was agreed, and make sure every follow-up gets done.</p>
+      <div class="feature"><app-icon name="calendar" [size]="22" /> Meetings and site visits in one place</div>
+      <div class="feature"><app-icon name="tasks" [size]="22" /> Follow-up tasks that never get lost</div>
+      <div class="feature"><app-icon name="trend" [size]="22" /> Live dashboards for managers</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <form class="card-login" (ngSubmit)="signIn()">
+      <h2>Welcome back</h2>
+      <p class="intro">Sign in to your SMART360 workspace.</p>
+
+      @if (errorMessage()) {
+        <div class="error-banner">{{ errorMessage() }}</div>
+      }
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" class="form-control" type="email" [(ngModel)]="email" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" class="form-control" type="password" [(ngModel)]="password" autocomplete="current-password">
+      </div>
+
+      <button class="btn submit" type="submit" [disabled]="isLoading()">
+        {{ isLoading() ? 'Signing in…' : 'Sign in' }}
+      </button>
+
+      <div class="demo">
+        <strong>Sample accounts</strong>
+        <span class="demo-hint">Click one to fill the form · password {{ samplePassword }}</span>
+        @for (account of sampleAccounts; track account.email) {
+          <button type="button" class="demo-row" (click)="useAccount(account.email)">
+            <span>{{ account.role }}</span>
+            <code>{{ account.email }}</code>
+          </button>
+        }
+      </div>
+    </form>
+  </section>
+</div>

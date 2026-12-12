@@ -1,0 +1,38 @@
+.sidebar {
+  width: 258px; flex: 0 0 258px; height: 100vh; position: sticky; top: 0; z-index: 30;
+  display: flex; flex-direction: column; color: #fff;
+  background: linear-gradient(180deg, #072a60 0%, #092650 54%, #091e40 100%);
+  box-shadow: 8px 0 34px rgba(6, 40, 85, 0.07);
+}
+.brand { padding: 27px 24px 19px; display: flex; gap: 11px; align-items: center; }
+.brand-icon {
+  width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(145deg, #18a4f6, #0d62c5); font-weight: 900; font-size: 24px;
+  box-shadow: 0 7px 14px #031a3a57;
+}
+.brand-name { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 17px; line-height: 1.15; b { color: #63bbff; } }
+.brand-sub { font-size: 9px; letter-spacing: 0.13em; text-transform: uppercase; color: #adcaec; font-weight: 800; margin-top: 6px; }
+.side-separator { margin: 6px 22px 12px; height: 1px; background: #ffffff1d; }
+.side-group { font-size: 10px; font-weight: 800; letter-spacing: 0.17em; color: #819dbf; margin: 18px 28px 8px; }
+
+.nav { padding: 0 11px; display: flex; flex-direction: column; gap: 3px; }
+.nav-item {
+  display: flex; align-items: center; gap: 12px; padding: 12px 13px; border-radius: 11px;
+  color: #bbd0e7; font-size: 13px; font-weight: 600; text-decoration: none;
+  border: 1px solid transparent; transition: background 0.2s, color 0.2s;
+  &:hover { background: #ffffff0d; color: #fff; }
+  &.active {
+    background: linear-gradient(110deg, #1775df, #0b5bb9); color: #fff;
+    border-color: #67b4fc33; box-shadow: 0 5px 17px #02265f70;
+  }
+}
+
+.sidebar-bottom { margin-top: auto; padding: 16px 14px 22px; }
+.side-user { display: flex; align-items: center; gap: 10px; border-top: 1px solid #ffffff1f; padding: 15px 7px 0; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #d0e7ff; color: #0b569e; font-weight: 800; font-size: 13px; flex-shrink: 0; }
+.who { min-width: 0; }
+.user-name { font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-role { font-size: 11px; color: #a3bad4; margin-top: 4px; }
+.logout { margin-left: auto; background: transparent; border: 0; color: #cce1f9; padding: 6px; border-radius: 8px; &:hover { background: #ffffff14; } }
+
+@media (max-width: 820px) { .sidebar { display: none; } }

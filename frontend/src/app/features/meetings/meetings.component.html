@@ -1,0 +1,39 @@
+<app-page-header title="Meetings & Visits" subtitle="Every client meeting, site visit and call in one list." />
+
+<div class="toolbar">
+  <div style="display: flex; gap: 9px; flex-wrap: wrap">
+    <label class="search-box">
+      <app-icon name="search" [size]="15" />
+      <input type="search" placeholder="Search by title or client" [(ngModel)]="search" (ngModelChange)="loadMeetings()">
+    </label>
+    <select class="form-control" style="width: 160px; height: 38px" [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event)">
+      <option>All</option><option>Scheduled</option><option>Completed</option><option>Canceled</option>
+    </select>
+  </div>
+  <span class="stat-note">{{ visibleMeetings().length }} meetings</span>
+</div>
+
+@if (errorMessage()) { <div class="error-banner">{{ errorMessage() }}</div> }
+
+<div class="card table-scroll">
+  <table class="data-table">
+    <thead><tr><th>Meeting</th><th>Owner</th><th>Date</th><th>Type</th><th>Location</th><th>Status</th></tr></thead>
+    <tbody>
+      @for (meeting of visibleMeetings(); track meeting.id) {
+        <tr>
+          <td>
+            <div class="cell-main">{{ meeting.title }}</div>
+            <div class="cell-sub">{{ meeting.clientName }}</div>
+          </td>
+          <td>{{ meeting.ownerName }}</td>
+          <td>{{ meeting.scheduledAt | date: 'd MMM y, h:mm a' }}</td>
+          <td>{{ meeting.meetingType }}</td>
+          <td>{{ meeting.location }}</td>
+          <td><app-status-pill [label]="meeting.status" /></td>
+        </tr>
+      } @empty {
+        <tr><td colspan="6"><div class="empty"><h3>No meetings found</h3><p>Try a different search or filter.</p></div></td></tr>
+      }
+    </tbody>
+  </table>
+</div>
